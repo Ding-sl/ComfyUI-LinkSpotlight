@@ -306,13 +306,19 @@ export function patchCanvas() {
             if (widthMult <= 1 && glow <= 0) {
                 return origRenderSegments.apply(this, arguments);
             }
-            // renderLink() rebuilds its render context per call from
-            // this.connections_width, so a scoped bump is picked up
-            // immediately; both overrides are restored in finally.
+            // renderLink() builds its render context from
+            // this.connections_width — per call on older frontends, once
+            // per drawConnections pass on 1.61. Clearing that shared
+            // context forces a rebuild, so the scoped bump is picked up
+            // either way; every override is restored in finally.
             const prevWidth = this.connections_width;
+            const prevPassContext = this._passLinkRenderContext;
             const prevShadowColor = ctx.shadowColor;
             const prevShadowBlur = ctx.shadowBlur;
-            if (widthMult > 1) this.connections_width = prevWidth * widthMult;
+            if (widthMult > 1) {
+                this.connections_width = prevWidth * widthMult;
+                this._passLinkRenderContext = null;
+            }
             if (glow > 0) {
                 ctx.shadowColor = FOCUS_GLOW_COLOR;
                 ctx.shadowBlur = glow;
@@ -321,6 +327,7 @@ export function patchCanvas() {
                 return origRenderSegments.apply(this, arguments);
             } finally {
                 this.connections_width = prevWidth;
+                this._passLinkRenderContext = prevPassContext;
                 ctx.shadowColor = prevShadowColor;
                 ctx.shadowBlur = prevShadowBlur;
             }
