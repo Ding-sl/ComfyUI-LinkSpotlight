@@ -178,6 +178,8 @@ contributed by [Kieran Marien](https://github.com/KieranMarien)
 
 If this extension saves you from noodle blindness, a ⭐ on the repo helps a
 lot — and you can support development on
+[GitHub Sponsors](https://github.com/sponsors/Ding-sl),
+[Ko-fi](https://ko-fi.com/dingsl) or
 [Patreon](https://www.patreon.com/Dingsl) ☕. Everything stays free and
 open source for everyone. Issues and PRs welcome.
 
